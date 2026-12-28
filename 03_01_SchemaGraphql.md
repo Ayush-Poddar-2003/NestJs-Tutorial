@@ -1,5 +1,7 @@
 # GraphQL Schema 
-Defines the structure of a GraphQL API.
+Defines the structure of a GraphQL API.  
+In REST, you were provided with API documentation, cURL commands and Postman collections.  
+In GraphQL, the schema acts as a formal API contract that the server can also enforce.
 
 It describes:
 - What data is available.
@@ -8,28 +10,31 @@ It describes:
 - What arguments those operations accept.
 - What data types are returned.  
 
-Think of the schema as a contract between the frontend and backend.  
-The frontend knows what it can request, while the backend knows what it must support.
-
 > SDL stands for Schema Definition Language.
 
 ```ts
+// Object Type
 type User {
   id: ID!
   name: String!
   email: String!
 }
+
+// Query Type: defines the available operations for fetching data.
+type Query {
+  getUser(id: ID!): User
+}
+
+// Mutation type defines available operations for modifying data.
+type Mutation {
+  createUser(name: String!, email: String!): User
+  updateUser(id: ID!, name: String): User
+  deleteUser(id: ID!): Boolean
+}
 ```
 
-- type User — Defines a GraphQL object type called User.
-- id — Defines a field with the ID type.
-- name — Defines a string field.
-- email — Defines another string field.
-- ! — Indicates that a field cannot be null.
 
----
 
-### Scalar Types
 GraphQL provides five built-in scalar types.
 - String: Represents textual data.
 - Int: Represents a 32-bit integer.
@@ -37,18 +42,6 @@ GraphQL provides five built-in scalar types.
 - Boolean: Represents true or false.
 - ID: Represents a unique identifier.
 
----
-### Object Types?
-An Object Type represents a structured object containing multiple fields.
-```ts
-type Vehicle {
-  id: ID!
-  model: String!
-  manufacturer: String!
-}
-```
-
-> Object types are used to describe the structure of data returned by GraphQL APIs.
 
 ---
 
@@ -78,43 +71,20 @@ type Vehicle {
 ---
 
 ### Input Type 
-Defines the structure of data that a client can send to the GraphQL API.
+Instead of passing multiple arguments individually, you can group them together using an input type.
 
-```ts
-input CreateVehicleInput {
-  model: String!
-  manufacturer: String!
-  year: Int!
-}
-```
-
-- Object Type → Describes data returned by the API.
-- Input Type → Describes data supplied to the API.
-
-For eg:-
 ```ts
 type Mutation {
-  createVehicle(input: CreateVehicleInput!): Vehicle!
+  createUser(name: String!, email: String!, age: Int): User
 }
-```
 
-- createVehicle is the mutation name.
-- input is the argument.
-- CreateVehicleInput! means input is required.
-- Vehicle! means the mutation must return a Vehicle object.
-
-```ts
-mutation {
-  createVehicle(
-    input: {
-      model: "Eicher Pro"
-      manufacturer: "VE Commercial Vehicles"
-      year: 2026
-    }
-  ) {
-    id
-    model
-    manufacturer
-  }
+// instead
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int
+}
+type Mutation {
+  createUser(input: CreateUserInput!): User
 }
 ```

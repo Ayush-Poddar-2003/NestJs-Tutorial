@@ -1,38 +1,30 @@
-### What is NestJS?
-NestJS is a framework used to build server-side applications using Node.js and TypeScript.
+## What is NestJS?
+NestJS is a framework built on top of Node.js, used to build server-side applications.  
+Helps developers build backend applications with a structured, organised and maintainable architecture.
 
-In simple terms, NestJS helps developers build backend applications with a structured, organised and maintainable architecture.
+`npm install -g @nestjs/cli`  
+`nest new demo-nest`
 
-Important: NestJS is not a programming language. It is a framework built on top of Node.js.
 
-Its major benefits include:
-1. Modularity: Organises application functionality into modules.
-2. Dependency Injection: Manages dependencies between classes.
-3. Reusability: Makes services and providers reusable.
-4. Maintainability: Encourages separation of responsibilities.
-5. Scalability: Supports building large applications.
-6. TypeScript support: Uses TypeScript as a first-class language.
-
----
-
-A typical NestJS application contains:
-- Modules: A module groups related application functionality.
-- Controllers : A controller handles incoming HTTP requests and routes them to appropriate application logic, Controllers are commonly used for REST APIs.
-- Providers: class that NestJS can manage through its dependency injection system, Services are the most common type of provider.
-- Services: A service generally contains business logic.
-- Resolver: A resolver handles incoming GraphQL operations.
-
----
-
-## Project Structure
+## <center>Project Structure
 
 
 ![alt text](image.png)
 
+> REST flow: Client → Controller → Service → Response  
+GraphQL flow: Client → Resolver → Service → Response
+
+`nest new project-name` does not create a resolver by default.  
+It generates a basic NestJS REST application with a controller, service, and module.
+
+`nest g resolver users` creater resolver
+
+---
+
 Source files (src/)
 - main.ts — Entry point of the application; creates the NestJS app and starts the server.
 - app.module.ts — Root module; brings together the application's main components.
-- app.controller.ts — Handles incoming HTTP requests and defines request-handling endpoints.
+- app.controller.ts — Handles incoming HTTP requests, defines request-handling endpoints.
 - app.service.ts — Contains application-level business logic.
 - app.controller.spec.ts — Unit tests for app.controller.ts.
 
@@ -53,21 +45,13 @@ Configuration and project files
 
 ---
 
-# Initiation
+# <center> Initiation
 
-Bootstrap is the process of starting a NestJS application.
-
-When a NestJS application starts:
-1. Node.js executes the application's entry point.
-2. NestJS creates an application instance.
-3. The root module is loaded.
-4. NestJS initialises the registered application components.
-5. The application starts listening for incoming requests.  
-The bootstrap process is generally defined in main.ts.
-
----
+Bootstrap is the process of starting a NestJS application.  
 
 ```ts
+//main.ts
+
 import { NestFactory } from '@nestjs/core'; 
 // responsible for creating a NestJS application instance.
 
